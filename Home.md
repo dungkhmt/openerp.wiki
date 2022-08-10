@@ -21,7 +21,7 @@ Sử dụng 1 trong 2 cách sau để sao lưu và khôi phục TẤT CẢ cơ s
 Trong đó:
 * ```postgres-container-ID``` là ID của Postgres container, ID này lấy từ kết quả của lệnh ```docker ps```.
 * ```db-user``` là tên người dùng trong Postgres, mặc định là <b>postgres</b>.
-* ```dump_`date +%d-%m-%Y"_"%H_%M_%S`.sql``` là định dạng tên tệp sao lưu, lệnh sao lưu được chạy ở thư mục nào thì tệp này sẽ được tạo và lưu ở đó.
+* ```dump_`date +%d-%m-%Y"_"%H_%M_%S` ``` là định dạng tên tệp sao lưu, lệnh sao lưu được chạy ở thư mục nào thì tệp này sẽ được tạo và lưu ở đó.
 
 Ví dụ lệnh sao lưu:
 
