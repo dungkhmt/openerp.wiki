@@ -48,7 +48,7 @@ Ví dụ lệnh khôi phục:
 Trong đó:
 * ```postgres-container-ID``` là ID của Postgres container, ID này lấy từ kết quả của lệnh ```docker ps```.
 * ```db-user``` là tên người dùng trong Postgres, mặc định là <b>postgres</b>.
-* ```dump_`date +%d-%m-%Y"_"%H_%M_%S`.sql``` là định dạng tên tệp sao lưu, lệnh sao lưu được chạy ở thư mục nào thì tệp này sẽ được tạo và lưu ở đó.
+* ```dump_`date +%d-%m-%Y"_"%H_%M_%S` ``` là định dạng tên tệp sao lưu, lệnh sao lưu được chạy ở thư mục nào thì tệp này sẽ được tạo và lưu ở đó.
 * ```gzip``` là tên thuật toán nén được sử dụng.
 * ```-9``` là mức nén, mức nén càng cao thì hiệu quả nén càng cao nhưng thời gian nén càng lâu và ngược lại.
 
