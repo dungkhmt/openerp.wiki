@@ -11,7 +11,7 @@ If you want to check contab time config go [here](https://crontab.guru/#0_0,6_*_
 --->
 
 ## Postgres 
-Sử dụng 1 trong 2 cách sau để sao lưu và khôi phục tất cả cơ sở dữ liệu có trong một Postgres container:
+Sử dụng 1 trong 2 cách sau để sao lưu và khôi phục TẤT CẢ cơ sở dữ liệu có trong một Postgres container:
 
 ### 1. Sao lưu và khôi phục thông thường
 
