@@ -97,38 +97,48 @@ Notice: Pay attention to the direction of Is less than and Is great than charact
 
 ## MongoDB
 ### 1. Sao lưu
-Phương pháp là thực hiện sao lưu dữ liệu ở bên trong container rồi sao chép dữ liệu sao lưu ra máy chủ. Chạy lần lượt các lệnh sau:
+Phương pháp thực hiện là sao lưu dữ liệu ở bên trong container rồi sao chép dữ liệu sao lưu ra máy chủ. Chạy lần lượt các lệnh sau:
 
 ```docker exec -it <mongo-container-ID> sh```
+
 ```mongodump --out=<backup_folder_in_container>```
-```docker cp <mongo-container-ID>:<backup_folder_in_container> <destination_folder_in_host>
 
-Trong đó:
-* ```mongo-container-ID``` là ID của Mongo container, ID này lấy từ kết quả của lệnh ```docker ps```.
-* ```backup_folder_in_container``` là đường dẫn tới thư mục muốn lưu các tệp dữ liệu sao lưu, thư mục này ở bên trong container, có thể tự chọn, không bắt buộc.
-* ```destination_folder_in_host` là đường dẫn tới thư mục muốn lưu các tệp dữ liệu sao lưu ở trên máy chủ.
-
-Ví dụ lệnh sao lưu:
-```docker exec -it 399d4c1184e8 sh```
-```mongodump --out=/data/backup/dump_`date +%d-%m-%Y"_"%H_%M_%S````
-```docker cp 399d4c1184e8:/data/backup/dump_10-08-2022_10_02_22 /root```
-
-### 2. Khôi phục
-Phương pháp là thực hiện sao lưu dữ liệu ở bên trong container rồi sao chép dữ liệu sao lưu ra máy chủ. Chạy lần lượt các lệnh sau:
-
-```docker cp <destination_folder_in_host> <mongo-container-ID>:<backup_folder_in_container>```
-```docker exec -it <mongo-container-ID> sh```
-```mongorestore <backup_folder_in_container>```
-
+```docker cp <mongo-container-ID>:<backup_folder_in_container> <destination_folder_in_host>```
 
 Trong đó:
 * ```mongo-container-ID``` là ID của Mongo container, ID này lấy từ kết quả của lệnh ```docker ps```.
 * ```backup_folder_in_container``` là đường dẫn tới thư mục muốn lưu các tệp dữ liệu sao lưu, thư mục này ở bên trong container, có thể tự chọn, không bắt buộc.
 * ```destination_folder_in_host``` là đường dẫn tới thư mục muốn lưu các tệp dữ liệu sao lưu ở trên máy chủ.
 
+Ví dụ lệnh sao lưu:
+
+```docker exec -it 399d4c1184e8 sh```
+
+```mongodump --out=/data/backup/dump_`date +%d-%m-%Y"_"%H_%M_%S` ```
+
+```docker cp 399d4c1184e8:/data/backup/dump_10-08-2022_10_02_22 /root```
+
+### 2. Khôi phục
+Phương pháp thực hiện là sao chép dữ liệu sao lưu trên máy chủ vào trong container rồi khôi phục. Chạy lần lượt các lệnh sau:
+
+```docker cp <destination_folder_in_host> <mongo-container-ID>:<backup_folder_in_container>```
+
+```docker exec -it <mongo-container-ID> sh```
+
+```mongorestore <backup_folder_in_container>```
+
+
+Trong đó:
+* ```mongo-container-ID``` là ID của Mongo container, ID này lấy từ kết quả của lệnh ```docker ps```.
+* ```backup_folder_in_container``` là đường dẫn tới thư mục muốn lưu các tệp dữ liệu sao lưu, thư mục này ở bên trong container, có thể tự chọn, không bắt buộc.
+* ```destination_folder_in_host``` là đường dẫn tới thư đang lưu các tệp dữ liệu sao lưu muốn khôi phục ở trên máy chủ.
+
 Ví dụ lệnh khôi phục:
+
 ```docker cp /root/dump_10-08-2022_10_02_22 8c5675944965:/data/backup/dump_10-08-2022_10_02_22```
+
 ```docker exec -it 8c5675944965 sh```
+
 ```mongorestore /data/backup/dump_10-08-2022_10_02_22```
 
 <!---
