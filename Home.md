@@ -135,11 +135,11 @@ Trong đó:
 
 Ví dụ lệnh khôi phục:
 
-```docker cp /root/dump_10-08-2022_10_02_22 8c5675944965:/data/backup/dump_10-08-2022_10_02_22```
+```docker cp /root/dump_10-08-2022_10_02_22 8c5675944965:/data/dump_10-08-2022_10_02_22```
 
 ```docker exec -it 8c5675944965 sh```
 
-```mongorestore /data/backup/dump_10-08-2022_10_02_22```
+```mongorestore /data/dump_10-08-2022_10_02_22```
 
 <!---
 mongorestore dump-2013-10-25/
