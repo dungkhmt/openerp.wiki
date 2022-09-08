@@ -50,7 +50,7 @@ Trong đó:
 * ```db-user``` là tên người dùng trong Postgres, mặc định là <b>postgres</b>.
 * ```dump_`date +%d-%m-%Y"_"%H_%M_%S` ``` là định dạng tên tệp sao lưu, lệnh sao lưu được chạy ở thư mục nào thì tệp này sẽ được tạo và lưu ở đó.
 * ```gzip``` là tên thuật toán nén được sử dụng.
-* ```-9``` là mức nén, mức nén càng cao thì hiệu quả nén càng cao nhưng thời gian nén càng lâu và ngược lại.
+* ```-9``` là mức nén, mức nén càng cao thì hiệu quả nén càng cao nhưng thời gian nén càng lâu và ngược lại. Với lượng dữ liệu lớn, nên chọn mức nén từ 6 trở xuống.
 
 Ví dụ lệnh sao lưu:
 
