@@ -54,7 +54,7 @@ Trong đó:
 
 Ví dụ lệnh sao lưu:
 
-```docker exec -t bf5d29b3ec52 pg_dumpall -c -U postgres | gzip -9 > dump_`date +%d-%m-%Y"_"%H_%M_%S`.gz```
+```docker exec -t bf5d29b3ec52 pg_dumpall -c -U postgres | gzip -6 > dump_`date +%d-%m-%Y"_"%H_%M_%S`.gz```
 
 #### 2.2. Khôi phục
 Tại thư mục chứa tệp sao lưu, chạy lệnh sau:
